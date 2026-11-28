@@ -1,6 +1,10 @@
+import { buildRecipeSearchUrl } from 'lib/recipe-query.mjs';
 import PostsGrid from './posts-grid';
+import RecipeSearchForm from './recipe-search-form';
+import Link from 'next/link';
+import RecipePagination from './recipe-pagination';
 
-const AllPosts = (props) => {
+const AllPosts = ({ query, results }) => {
   return (
     <section
       aria-labelledby="archive-heading"
@@ -11,7 +15,10 @@ const AllPosts = (props) => {
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
             The recipe collection
           </p>
-          <h1 id="archive-heading" className="font-editorial text-4xl leading-tight text-brand md:text-6xl">
+          <h1
+            id="archive-heading"
+            className="font-editorial text-4xl leading-tight text-brand md:text-6xl"
+          >
             All Posts
           </h1>
           <p className="mt-4 max-w-prose text-base leading-relaxed text-ink">
@@ -19,11 +26,38 @@ const AllPosts = (props) => {
             weeknight favourite or return to a dish you love.
           </p>
         </div>
-        <p className="self-start rounded-full bg-lavender px-4 py-2 text-sm font-medium text-brand md:shrink-0 md:self-auto">
-          {props.posts.length} recipes
-        </p>
       </header>
-      <PostsGrid posts={props.posts} eagerImages={3} />
+      <RecipeSearchForm key={buildRecipeSearchUrl(query)} query={query} />
+      <section aria-labelledby="recipe-results-heading">
+        <h2 id="recipe-results-heading" className="sr-only">
+          Recipe results
+        </h2>
+        <p role="status" className="mb-4 text-sm font-medium text-brand">
+          {results.totalResults
+            ? `Showing ${results.start}-${results.end} of ${results.totalResults} recipes`
+            : '0 recipes found'}
+        </p>
+        {results.items.length ? (
+          <PostsGrid posts={results.items} eagerImages={3} />
+        ) : (
+          <div className="rounded-xl border border-oat bg-canvas p-8 text-center">
+            <h3 className="font-editorial text-2xl text-brand">
+              No recipes found
+            </h3>
+            <p className="my-3 text-ink">
+              Try another search term or fewer filters.
+            </p>
+            <Link href={'/posts'} className="text-brand underline">
+              Browse all recipes
+            </Link>
+          </div>
+        )}
+      </section>
+      <RecipePagination
+        query={query}
+        page={results.page}
+        totalPages={results.totalPages}
+      />
     </section>
   );
 };

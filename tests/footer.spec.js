@@ -1,6 +1,6 @@
 import test, { expect } from '@playwright/test';
 
-test('footer is present and links go to appropriare urls', async ({ page }) => {
+test('footer is present and links go to appropriate URLs', async ({ page }) => {
   await page.goto('/');
 
   const footer = page.getByRole('contentinfo');

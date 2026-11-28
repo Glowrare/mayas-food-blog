@@ -1,3 +1,5 @@
+import { parseRecipeQuery } from '../lib/recipe-query.mjs';
+import { searchRecipes } from '../lib/recipe-search.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -45,4 +47,24 @@ test('the existing recipe library retains its selections, categories and images'
     assert.ok(existsSync(new URL(`../public/images/posts/${recipe.slug}/${recipe.image}`, import.meta.url)));
   }
   assert.deepEqual(recipes, before);
+});
+
+test('archive search covers the actual Markdown library', () => {
+  const dir = new URL('../posts/', import.meta.url);
+  const raw = readdirSync(dir).filter(name => name.endsWith('.md')).map(name => {
+    const { data, content } = matter(readFileSync(new URL(name, dir), 'utf8'));
+    return { ...data, slug: name.slice(0, -3), content };
+  });
+  const run = params => searchRecipes(raw, parseRecipeQuery(params));
+  assert.equal(run({}).totalResults, 45);
+  assert.equal(run({}).totalPages, 5);
+  assert.equal(run({ category: 'seafood', maxMinutes: '30' }).totalResults, 6);
+  assert.equal(run({ category: 'seafood', maxMinutes: '15' }).totalResults, 0);
+  assert.equal(run({ category: 'meatless' }).totalResults, 25);
+  assert.equal(run({ category: 'meatless', page: '3' }).items.length, 7);
+  assert.equal(run({ q: 'cumin' }).totalResults, 7);
+  const slugs = [1,2,3,4,5].flatMap(page => run({ page: String(page) }).items.map(item => item.slug));
+  assert.equal(slugs.length, 45);
+  assert.equal(new Set(slugs).size, 45);
+  assert.deepEqual(new Set(slugs), new Set(raw.map(post => post.slug)));
 });
