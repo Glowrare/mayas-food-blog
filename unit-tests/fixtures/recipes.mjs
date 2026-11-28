@@ -5,7 +5,7 @@ export function makeRecipe(overrides = {}) {
     excerpt: 'A delicious homemade recipe.',
     date: '2026-05-01',
     image: 'sample.jpg',
-    featured: false,
+    isFeatured: false,
     categories: ['meatless'],
     totalMinutes: 30,
     content: '',

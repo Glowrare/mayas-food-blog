@@ -1,6 +1,5 @@
+import { buildRecipeSearchUrl } from 'lib/recipe-query.mjs';
 import Link from 'next/link';
-
-const buildRecipeSearchUrl = () => {};
 
 export default function RecipePagination({ query, page, totalPages }) {
   if (totalPages < 2) return null;

@@ -1,9 +1,7 @@
 import Link from 'next/link';
 import Form from 'next/form';
 import { CATEGORY_LABELS } from 'lib/recipe-summary.mjs';
-
-const DURATION_OPTIONS = [];
-const QUERY_LIMIT = undefined;
+import { DURATION_OPTIONS, QUERY_LIMIT } from 'lib/recipe-query.mjs';
 
 const field =
   'w-full rounded-lg border border-oat bg-canvas px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-brand';

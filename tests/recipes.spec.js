@@ -1,16 +1,23 @@
 import test, { expect } from '@playwright/test';
 
-test('all 45 recipes appear and an article renders', async ({ page }) => {
+test('archive is paginated and an article renders', async ({ page }) => {
   await page.goto('/posts');
   await expect(page.getByRole('heading', { name: 'All Posts' })).toBeVisible();
 
-  const cards = page.locator('main ul > li');
-  await expect(cards).toHaveCount(45);
+  await expect(
+    page.getByRole('region', { name: 'Recipe results' }).getByRole('listitem'),
+  ).toHaveCount(9);
+  await expect(page.getByRole('status')).toHaveText(
+    'Showing 1-9 of 45 recipes',
+  );
 
-  // Confirm details page
   await page
+    .getByLabel('Search recipes')
+    .fill('Lemon Garlic Sheet-Pan Salmon');
+  await page.getByRole('button', { name: 'Find recipes', exact: true }).click();
+  await page
+    .getByRole('region', { name: 'Recipe results' })
     .getByRole('link', { name: /Lemon Garlic Sheet-Pan Salmon/i })
-    .first()
     .click();
 
   await expect(page).toHaveURL(/\/posts\/lemon-garlic-sheet-pan-salmon$/);
