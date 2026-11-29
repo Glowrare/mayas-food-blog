@@ -56,6 +56,24 @@ server automatically, or reuses a running server outside CI.
 Roboto is served locally with system fallbacks, so page loading and
 browser tests do not require access to Google Fonts.
 
+### Newsletter foundations
+
+The footer newsletter component is a static presentation. Signup is unavailable:
+its button is disabled and its controls have no form owner, submission handler,
+or endpoint. The empty live regions reserve space in the markup for future
+accessible status and error messages.
+
+`unit-tests/fixtures/newsletter.mjs` provides synthetic example-domain inputs,
+`makeNewsletterPayload(overrides)`, `makeUniqueEmails(count, startIndex)`, and
+`makeOversizedInput(length)`. Missing-field payloads are explicit objects; the
+factory preserves supplied values without applying production rules.
+
+Generic helpers live in `unit-tests/helpers/`. Use
+`await createTempDirectory(t)` with a Node test context to get `directory`,
+`databasePath`, and an idempotent `cleanup()` registered with `t.after`.
+It creates no database. `createTestClock(initialTime)` returns `now()` and
+`advance(milliseconds)` using an independent millisecond clock.
+
 ## Production
 
 ```bash

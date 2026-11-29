@@ -12,6 +12,21 @@
 /blob-report/
 /playwright/.cache/
 
+# generated local databases and temporary database test artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+/test-temp/
+
 # next.js
 /.next/
 /out/
@@ -34,6 +49,10 @@ yarn-error.log*
 .env.development.local
 .env.test.local
 .env.production.local
+.env
+.env.development
+.env.test
+.env.production
 
 # vercel
 .vercel
